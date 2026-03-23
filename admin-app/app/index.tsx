@@ -30,12 +30,12 @@ export default function AdminDashboard() {
         <Text style={styles.buttonText}>Add Client</Text>
       </Pressable>
 
-      {/* <Pressable
+      <Pressable
         style={styles.button}
         onPress={() => router.push("/add-officer")}
       >
         <Text style={styles.buttonText}>Add Security Officer</Text>
-      </Pressable> */}
+      </Pressable>
     </SafeAreaView>
   );
 }

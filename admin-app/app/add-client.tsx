@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, SafeAreaView, TextInput, Pressable, Alert } from "react-native";
 import colors from "../src/theme/colors";
+import { collection, addDoc } from "firebase/firestore";
+import { db } from "../src/services/firebase";
 
 export default function AddClient() {
     const [name, setName] = useState("");
@@ -8,19 +10,26 @@ export default function AddClient() {
     const [address, setAddress] = useState("");
     const [emergencyContact, setEmergencyContact] = useState("");
 
-    const handleSave = () => {
-        if (!name || !phone || !address || !emergencyContact) {
-            Alert.alert("Error", "Please fill in all fields");
-            return;
-        }    
-        // Save the client data to the database 
-        Alert.alert(`Client ${name} added successfully!`);
+    const handleSave = async () => {
+          try {
+            await addDoc(collection(db, "clients"), {
+              name,
+              phone,
+              address,
+              emergencyContact,
+              createdAt: new Date(),
+            });
 
-        // Clear the form
-        setName("");
-        setPhone("");
-        setAddress("");
-        setEmergencyContact("");
+            Alert.alert(`Successfully added ${name} to clients list`);
+
+            setName("");
+            setPhone("");
+            setAddress("");
+            setEmergencyContact("");
+          } catch (error) {
+            console.log(error);
+            Alert.alert("Error", "Failed to save client");
+          }
     }
 
     return (
