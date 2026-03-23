@@ -23,14 +23,14 @@ export default function AdminDashboard() {
         <Text style={styles.cardValue}>3</Text>
       </View>
 
-      {/* <Pressable
+      <Pressable
         style={styles.button}
         onPress={() => router.push("/add-client")}
       >
         <Text style={styles.buttonText}>Add Client</Text>
       </Pressable>
 
-      <Pressable
+      {/* <Pressable
         style={styles.button}
         onPress={() => router.push("/add-officer")}
       >
