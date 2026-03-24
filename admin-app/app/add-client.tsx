@@ -69,7 +69,7 @@ export default function AddClient() {
           onChangeText={setEmergencyContact}
         />
 
-        <Pressable style={({ pressed}) => [styles.button, pressed && buttonPressed]} onPress={handleSave}>
+        <Pressable style={({ pressed}) => [styles.button, pressed && styles.buttonPressed]} onPress={handleSave}>
           <Text style={styles.buttonText}>Add Client</Text>
         </Pressable>
         </View>
