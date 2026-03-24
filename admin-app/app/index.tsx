@@ -68,6 +68,12 @@ export default function AdminDashboard() {
       >
         <Text style={styles.buttonText}>Add Admin</Text>
       </Pressable>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push("/manage-users")}
+      >
+        <Text style={styles.buttonText}>Users</Text>
+      </Pressable>
     </SafeAreaView>
   );
 }
